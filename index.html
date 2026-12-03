@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUGE Motors — Locadora de Veículos para Uber e Empresas | São José dos Campos</title>
+<meta name="description" content="Carros da linha Comfort para Uber e empresas. Contrato simples e rápido, veículos revisados e seguros, suporte especializado e planos flexíveis. Trabalhe mais, com tranquilidade!">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#04070d;--bg2:#071120;--panel:#0a1424;--panel2:#070e1a;--line:#12283f;--line2:#1e3a5f;
+ --txt:#e8f1fb;--mut:#9fb3c8;--mut2:#7b93ab;--cy:#67e8f9;--cy2:#22d3ee;--blu:#3b82f6;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(4,7,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:70px}
+.brand img{height:46px;width:auto;filter:drop-shadow(0 0 14px rgba(34,211,238,.35))}
+.nav-links{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav-links a{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);transition:.2s}
+.nav-links a:hover{color:var(--cy)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:800;font-size:13.5px;letter-spacing:.03em;cursor:pointer;border:none;transition:.25s;text-transform:uppercase}
+.btn-neon{background:linear-gradient(90deg,var(--cy2),var(--blu));color:#02131c;box-shadow:0 0 26px rgba(34,211,238,.4)}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(34,211,238,.65)}
+.btn-ghost{background:transparent;border:1px solid var(--line2);color:#cfe7ff}
+.btn-ghost:hover{border-color:var(--cy2);color:var(--cy);box-shadow:0 0 18px rgba(34,211,238,.25)}
+.btn-sm{padding:9px 16px;font-size:12px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:8px;color:var(--cy);font-size:20px;padding:6px 12px;cursor:pointer}
+/* ===== HERO ===== */
+.hero{position:relative;padding:150px 0 40px;overflow:hidden}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(56,189,248,.32);box-shadow:0 0 70px rgba(34,211,238,.22),inset 0 0 70px rgba(34,211,238,.12);pointer-events:none}
+.r1{width:980px;height:980px;right:-300px;top:-260px}
+.r2{width:700px;height:700px;right:-150px;top:-110px;border-color:rgba(56,189,248,.18)}
+.r3{width:560px;height:560px;left:-260px;bottom:-300px;border-color:rgba(59,130,246,.2)}
+.streak{position:absolute;width:160%;height:220px;left:-30%;transform:rotate(-14deg);background:linear-gradient(90deg,transparent,rgba(34,211,238,.10),transparent);pointer-events:none}
+.st1{top:12%}.st2{top:58%;transform:rotate(-14deg);background:linear-gradient(90deg,transparent,rgba(59,130,246,.08),transparent)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;z-index:2}
+.eyebrow{color:var(--cy);letter-spacing:.24em;font-size:11.5px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(34px,4.6vw,56px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.04;letter-spacing:-1px;margin:14px 0 0}
+h1 .cy{background:linear-gradient(90deg,var(--cy),var(--blu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--mut);font-size:17px;margin:20px 0 28px;max-width:520px}
+.hero-sub b{color:var(--txt)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:38px}
+.stat{background:rgba(10,20,36,.72);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{font-size:19px;color:var(--cy);display:block;font-weight:900}
+.stat span{font-size:10.5px;color:var(--mut2);text-transform:uppercase;letter-spacing:.06em}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;filter:drop-shadow(0 34px 70px rgba(34,211,238,.28));-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.float-card{position:absolute;background:rgba(8,16,30,.92);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;font-size:12.5px;color:var(--mut);box-shadow:0 12px 34px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.float-card b{color:var(--cy);display:block;font-size:13px}
+.fc1{top:4%;left:-6%}.fc2{bottom:2%;right:-4%}
+/* ===== TICKER ===== */
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:13px 0;margin-top:64px;position:relative;z-index:2}
+.ticker-in{display:flex;gap:0;white-space:nowrap;animation:scrollx 26s linear infinite;width:max-content}
+.ticker-in span{font-weight:900;font-style:italic;text-transform:uppercase;font-size:14px;color:var(--cy);padding:0 26px;letter-spacing:.04em}
+.ticker-in span i{color:var(--blu);font-style:normal;padding-right:26px}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+/* ===== SECTIONS ===== */
+.sec{padding:88px 0;position:relative}
+.sec-head{margin-bottom:40px;max-width:640px}
+.sec-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.08;margin-top:10px}
+.sec-head p{color:var(--mut);margin-top:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.frota-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:22px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.45);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 30px rgba(34,211,238,.12)}
+/* FROTA */
+.car-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.car-media{position:relative;background:radial-gradient(400px 160px at 50% 100%,rgba(34,211,238,.14),transparent),#060d18;padding:14px 10px 0}
+.car-media img{height:185px;width:100%;object-fit:cover;object-position:center 62%}
+.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent)}
+.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.fade-lr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.badge-cat{position:absolute;top:12px;left:12px;background:rgba(34,211,238,.14);color:var(--cy);border:1px solid rgba(34,211,238,.4);padding:4px 12px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(4px)}
+.car-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.car-body h3{font-size:17px;font-weight:800}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.feat-list li:before{content:'✓ ';color:var(--cy2);font-weight:800}
+.price-row{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.price{font-size:26px;font-weight:900;color:#fff}
+.price small{font-size:12px;color:var(--mut2);font-weight:600}
+.car-body .btn{width:100%;justify-content:center}
+.frota-note{margin-top:22px;text-align:center;color:var(--mut2);font-size:13px}
+.frota-note b{color:var(--cy)}
+/* VANTAGENS */
+.vant-card{text-align:left;position:relative;overflow:hidden}
+.vant-ico{width:52px;height:52px;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;box-shadow:0 0 22px rgba(34,211,238,.18)}
+.vant-card h3{font-size:15.5px;font-weight:800;text-transform:uppercase;font-style:italic;margin-bottom:8px}
+.vant-card p{font-size:13.5px;color:var(--mut)}
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st}
+.step{position:relative;padding:26px 20px 22px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px}
+.step b.num{position:absolute;top:-16px;left:18px;font-size:40px;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:1.5px var(--cy2);text-stroke:1.5px var(--cy2);letter-spacing:-1px}
+.step h3{font-size:15px;font-weight:800;text-transform:uppercase;font-style:italic;margin:10px 0 8px}
+.step p{font-size:13px;color:var(--mut)}
+/* PLANOS */
+.plan{display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.pop{border-color:var(--cy2);box-shadow:0 0 44px rgba(34,211,238,.18);transform:scale(1.03)}
+.plan.pop:hover{transform:scale(1.03) translateY(-5px)}
+.pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--cy2),var(--blu));color:#02131c;font-size:10.5px;font-weight:900;letter-spacing:.1em;padding:5px 16px;border-radius:99px;white-space:nowrap}
+.plan h3{font-size:14px;letter-spacing:.14em;color:var(--mut2);font-weight:800}
+.plan .price{font-size:32px}
+.plan .price small{font-size:13px}
+.plan-desc{font-size:13px;color:var(--mut)}
+.plan .feat-list{flex:1}
+/* TECH STRIP */
+.tech{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tech-item{display:flex;gap:14px;align-items:flex-start}
+.tech-item .vant-ico{margin:0;flex-shrink:0}
+.tech-item h3{font-size:14.5px;font-weight:800;text-transform:uppercase;font-style:italic;margin-bottom:6px}
+.tech-item p{font-size:13px;color:var(--mut)}
+/* DEPOIMENTOS */
+.dep-card{display:flex;flex-direction:column;gap:12px}
+.stars{color:#fbbf24;letter-spacing:2px;font-size:15px}
+.dep-card p{font-size:14px;color:#cfdcec;font-style:italic}
+.dep-who{display:flex;align-items:center;gap:10px;margin-top:auto}
+.dep-ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cy2),var(--blu));display:flex;align-items:center;justify-content:center;font-weight:900;color:#02131c;font-size:14px}
+.dep-who b{font-size:13px;display:block}
+.dep-who span{font-size:11.5px;color:var(--mut2)}
+/* FAQ */
+.faq-wrap{max-width:820px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px;padding:0 20px;transition:.25s}
+details[open]{border-color:rgba(34,211,238,.4)}
+summary{cursor:pointer;padding:17px 0;font-weight:700;font-size:14.5px;list-style:none;position:relative;padding-right:30px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-52%);color:var(--cy);font-size:22px;font-weight:700}
+details[open] summary:after{content:'–'}
+details p{padding:0 0 18px;color:var(--mut);font-size:13.5px}
+/* CTA BAND */
+.cta-band{position:relative;text-align:center;padding:64px 28px;border:1px solid var(--line2);border-radius:22px;background:radial-gradient(700px 320px at 50% -40px,rgba(34,211,238,.2),transparent),var(--bg2);overflow:hidden}
+.cta-band h2{font-size:clamp(26px,3.6vw,42px);font-weight:900;font-style:italic;text-transform:uppercase}
+.cta-band p{color:var(--mut);margin:14px auto 28px;max-width:520px}
+/* FOOTER */
+footer{border-top:1px solid var(--line);background:#050a12;padding:52px 0 26px;margin-top:88px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+.f-grid img{height:52px;width:auto;margin-bottom:14px;filter:drop-shadow(0 0 12px rgba(34,211,238,.3))}
+.f-slogan{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);font-weight:800;font-style:italic}
+.f-grid h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin-bottom:14px}
+.f-grid ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--mut)}
+.f-grid ul a:hover{color:var(--cy)}
+.f-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut2)}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+/* RESPONSIVE */
+@media(max-width:980px){
+ .hero-grid{grid-template-columns:1fr;gap:34px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-3,.grid-4,.steps,.tech-grid{grid-template-columns:1fr 1fr}
+ .f-grid{grid-template-columns:1fr 1fr}
+ .plan.pop{transform:none}
+}
+@media(max-width:640px){
+ .grid-3,.grid-4,.steps,.tech-grid,.f-grid{grid-template-columns:1fr}
+ .nav-links{position:fixed;top:70px;left:0;right:0;background:rgba(4,7,13,.97);flex-direction:column;padding:22px;gap:18px;border-bottom:1px solid var(--line);display:none;margin-left:0}
+ .nav-links.open{display:flex}
+ .burger{display:block}
+ .nav-cta{display:none}
+ .hero{padding-top:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+ <div class="container nav-in">
+  <a class="brand" href="#topo"><img src="assets/logo.png" alt="AUGE Motors — Locadora de Veículos"></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#frota">Frota</a>
+   <a href="#vantagens">Vantagens</a>
+   <a href="#como-funciona">Como funciona</a>
+   <a href="#planos">Planos</a>
+   <a href="#faq">FAQ</a>
+   <a class="btn btn-neon btn-sm menu-wa" data-wa="Olá! Vim pelo site da AUGE Motors e quero alugar um carro. 🚗">💬 WhatsApp</a>
+  </div>
+  <a class="btn btn-neon btn-sm nav-cta" data-wa="Olá! Vim pelo site da AUGE Motors e quero alugar um carro. 🚗">Alugar agora</a>
+ </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="topo">
+ <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+ <div class="streak st1"></div><div class="streak st2"></div>
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow">Locadora de veículos · Uber &amp; Empresas</span>
+   <h1>Trabalhe mais,<br>com <span class="cy">tranquilidade!</span></h1>
+   <p class="hero-sub">Carros da linha <b>Comfort</b> para Uber e empresas. <b>Foque no seu trabalho — a gente cuida do seu carro.</b> Manutenção, seguro e suporte inclusos.</p>
+   <div class="hero-ctas">
+    <a class="btn btn-neon" data-wa="Olá! Quero alugar um carro para trabalhar com Uber. 🚗">💬 Alugar pelo WhatsApp</a>
+    <a class="btn btn-ghost" href="#frota">Conhecer a frota</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>+15</b><span>veículos em frota</span></div>
+    <div class="stat"><b>24h</b><span>suporte digital</span></div>
+    <div class="stat"><b>15 min</b><span>aprovação do contrato</span></div>
+    <div class="stat"><b>100%</b><span>digital &amp; transparente</span></div>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <img src="assets/carro-hb20.png" alt="Hyundai HB20 Sedan 2026 — frota AUGE Motors">
+   <div class="float-card fc1"><b>Manutenção inclusa</b>preventivas agendadas por nós</div>
+   <div class="float-card fc2"><b>Suporte 24h</b>resposta em minutos no WhatsApp</div>
+  </div>
+ </div>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker"><div class="ticker-in" id="ticker">
+ <span>Contrato simples e rápido <i>◆</i></span><span>Veículos revisados e seguros <i>◆</i></span><span>Suporte especializado <i>◆</i></span><span>Planos flexíveis <i>◆</i></span><span>Manutenção inclusa <i>◆</i></span><span>Revisões todas as segundas <i>◆</i></span><span>Uber &amp; Empresas <i>◆</i></span>
+ <span>Contrato simples e rápido <i>◆</i></span><span>Veículos revisados e seguros <i>◆</i></span><span>Suporte especializado <i>◆</i></span><span>Planos flexíveis <i>◆</i></span><span>Manutenção inclusa <i>◆</i></span><span>Revisões todas as segundas <i>◆</i></span><span>Uber &amp; Empresas <i>◆</i></span>
+</div></div>
+
+<!-- ============ FROTA ============ -->
+<section class="sec" id="frota">
+ <div class="container">
+  <div class="sec-head rv">
+   <span class="eyebrow">Nossa frota</span>
+   <h2>Carros da linha <span style="color:var(--cy)">Comfort</span> prontos para trabalhar</h2>
+   <p>Todos revisados, segurados e com telemetria. Entrega vistoriada, manutenção 100% por nossa conta e <b style="color:var(--cy)">8.500 km/mês inclusos</b>.</p>
+  </div>
+  <div class="frota-grid">
+   <div class="card car-card rv">
+    <div class="car-media"><span class="badge-cat">UBER X</span><img class="fade-r" src="assets/carro-onix.png" alt="Chevrolet Onix Sedan 2026"></div>
+    <div class="car-body">
+     <h3>Chevrolet Onix Sedan 2026</h3>
+     <ul class="feat-list"><li>Ano 2026 · ar-condicionado e direção elétrica</li><li>Revisado, segurado e vistoriado</li><li>Manutenção preventiva inclusa</li><li>8.500 km/mês inclusos</li></ul>
+     <div class="price-row"><span class="price">R$ 900<small>/semana</small></span></div>
+     <a class="btn btn-neon" data-wa="Olá! Tenho interesse no Onix Sedan 2026 (Uber X) — R$ 900/semana. Quero alugar! 🚗">Quero este carro</a>
+    </div>
+   </div>
+   <div class="card car-card rv">
+    <div class="car-media"><span class="badge-cat">UBER X</span><img src="assets/carro-hb20.png" alt="Hyundai HB20 Sedan 2026"></div>
+    <div class="car-body">
+     <h3>Hyundai HB20 Sedan 2026</h3>
+     <ul class="feat-list"><li>Ano 2026 · porta-malas amplo para passageiro</li><li>Revisado, segurado e vistoriado</li><li>Manutenção preventiva inclusa</li><li>8.500 km/mês inclusos</li></ul>
+     <div class="price-row"><span class="price">R$ 900<small>/semana</small></span></div>
+     <a class="btn btn-neon" data-wa="Olá! Tenho interesse no HB20 Sedan 2026 (Uber X) — R$ 900/semana. Quero alugar! 🚗">Quero este carro</a>
+    </div>
+   </div>
+   <div class="card car-card rv">
+    <div class="car-media"><span class="badge-cat">UBER X</span><img src="assets/carro-voyage.png" alt="VW Voyage 2024"></div>
+    <div class="car-body">
+     <h3>VW Voyage 2024</h3>
+     <ul class="feat-list"><li>Economia e conforto para rodar o dia todo</li><li>Revisado, segurado e vistoriado</li><li>Manutenção preventiva inclusa</li><li>8.500 km/mês inclusos</li></ul>
+     <div class="price-row"><span class="price">R$ 900<small>/semana</small></span></div>
+     <a class="btn btn-neon" data-wa="Olá! Tenho interesse no VW Voyage 2024 (Uber X) — R$ 900/semana. Quero alugar! 🚗">Quero este carro</a>
+    </div>
+   </div>
+   <div class="card car-card rv">
+    <div class="car-media"><span class="badge-cat">UBER X</span><img src="assets/carro-kwid.png" alt="Renault Kwid 2026"></div>
+    <div class="car-body">
+     <h3>Renault Kwid 2026</h3>
+     <ul class="feat-list"><li>O melhor custo-semana da frota</li><li>Revisado, segurado e vistoriado</li><li>Manutenção preventiva inclusa</li><li>8.500 km/mês inclusos</li></ul>
+     <div class="price-row"><span class="price">R$ 800<small>/semana</small></span></div>
+     <a class="btn btn-neon" data-wa="Olá! Tenho interesse no Renault Kwid 2026 (Uber X) — R$ 800/semana. Quero alugar! 🚗">Quero este carro</a>
+    </div>
+   </div>
+  </div>
+  <p class="frota-note rv"><b>8.500 km/mês inclusos</b> em todos os planos · excedente: <b>R$ 10,00 por km</b>, apurado por telemetria. Outros modelos sob consulta — pergunte a disponibilidade.</p>
+ </div>
+</section>
+<!-- ============ VANTAGENS ============ -->
+<section class="sec" id="vantagens" style="padding-top:40px">
+ <div class="container">
+  <div class="sec-head rv">
+   <span class="eyebrow">Por que a AUGE</span>
+   <h2>Vantagens que cabem no seu bolso — e no seu dia</h2>
+  </div>
+  <div class="grid-4">
+   <div class="card vant-card rv"><div class="vant-ico">🤝</div><h3>Contrato simples e rápido</h3><p>Assinatura eletrônica no celular, análise de cadastro em minutos. Sem burocracia, sem fiador, sem papelada.</p></div>
+   <div class="card vant-card rv"><div class="vant-ico">🛡️</div><h3>Veículos revisados e seguros</h3><p>Checklist de vistoria, manutenção preventiva em dia, seguro de locação e rastreador em todos os carros. <b style="color:var(--cy)">Revisões gerais da frota todas as segundas-feiras.</b></p></div>
+   <div class="card vant-card rv"><div class="vant-ico">🎧</div><h3>Suporte especializado</h3><p>Atendimento digital 24h no WhatsApp: ocorrência, pane ou dúvida resolvida em minutos, a qualquer hora.</p></div>
+   <div class="card vant-card rv"><div class="vant-ico">📅</div><h3>Planos flexíveis</h3><p>Semanal, mensal ou corporativo. Troque de plano quando quiser — a gente adapta o contrato ao seu momento.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="sec" id="como-funciona" style="padding-top:30px">
+ <div class="container">
+  <div class="sec-head rv">
+   <span class="eyebrow">Como funciona</span>
+   <h2>Do primeiro contato à chave na mão</h2>
+   <p>Processo 100% digital: em menos de 48 horas você está rodando.</p>
+  </div>
+  <div class="steps">
+   <div class="step rv"><b class="num">1</b><h3>Escolha seu carro</h3><p>Veja a frota e o plano que combinam com sua meta de ganhos. Test-drive disponível.</p></div>
+   <div class="step rv"><b class="num">2</b><h3>Análise simples</h3><p>Envie CNH e comprovante de endereço pelo WhatsApp. Aprovação em minutos, sem surpresas.</p></div>
+   <div class="step rv"><b class="num">3</b><h3>Contrato + Pix</h3><p>Assine o contrato digitalmente e pague via Pix a 1ª semana + caução de R$ 1.000. Tudo registrado e transparente.</p></div>
+   <div class="step rv"><b class="num">4</b><h3>Rode e lucre</h3><p>Carro vistoriado e entregue pronto. Manutenção, documentos e suporte: por nossa conta.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PLANOS ============ -->
+<section class="sec" id="planos" style="padding-top:30px">
+ <div class="container">
+  <div class="sec-head rv">
+   <span class="eyebrow">Planos</span>
+   <h2>Escolha como quer rodar</h2>
+   <p>Preços da frota atual: R$ 800 a R$ 900 por semana · mensal = 4 semanas cheias. 8.500 km/mês inclusos em todos os planos.</p>
+  </div>
+  <div class="grid-3">
+   <div class="card plan rv">
+    <h3>SEMANAL</h3>
+    <div class="price">R$ 800<small>/semana a partir de</small></div>
+    <p class="plan-desc">Flexibilidade total: Onix, HB20 e Voyage R$ 900 · Kwid R$ 800 por semana cheia.</p>
+    <ul class="feat-list"><li>Sem fidelidade: renove semana a semana</li><li>Manutenção e seguro inclusos</li><li>Suporte digital 24h</li><li>8.500 km/mês inclusos</li><li>Cobrança via Pix com extrato</li></ul>
+    <a class="btn btn-ghost" data-wa="Olá! Quero saber mais sobre o PLANO SEMANAL da AUGE Motors. 🚗">Começar agora</a>
+   </div>
+   <div class="card plan pop rv">
+    <span class="pop-badge">★ MAIS POPULAR</span>
+    <h3>MENSAL</h3>
+    <div class="price">R$ 3.200–3.600<small>/mês</small></div>
+    <p class="plan-desc">4 semanas cheias do valor semanal, sem taxa escondida: sedans R$ 3.600 · Kwid R$ 3.200. No mês você roda ~4,3 semanas pagando apenas 4.</p>
+    <ul class="feat-list"><li>Tudo do plano Semanal</li><li>Prioridade nos modelos mais novos</li><li>Agendamento automático de revisões</li><li>8.500 km/mês inclusos</li><li>Troca de plano sem multa</li></ul>
+    <a class="btn btn-neon" data-wa="Olá! Quero o PLANO MENSAL da AUGE Motors — o mais popular! 🚗">Quero economizar</a>
+   </div>
+   <div class="card plan rv">
+    <h3>EMPRESAS</h3>
+    <div class="price">Sob consulta<small>/frota dedicada</small></div>
+    <p class="plan-desc">Frota para empresas, delivery e equipes: gestão completa, sem dor de cabeça.</p>
+    <ul class="feat-list"><li>Nota fiscal e faturamento mensal</li><li>Gestor de conta dedicado</li><li>Relatórios de uso e custo por veículo</li><li>Km por contrato: 8.500 km/mês ou ajuste</li><li>Substituição garantida em 24h</li></ul>
+    <a class="btn btn-ghost" data-wa="Olá! Minha empresa precisa de uma frota de veículos. Quero uma proposta da AUGE Motors. 🏢">Pedir proposta</a>
+   </div>
+  </div>
+  <div class="card rv" style="margin-top:18px">
+   <h3 style="font-size:14px;margin-bottom:16px">📜 Condições de contrato — tudo transparente, tudo por escrito</h3>
+   <div class="tech-grid">
+    <div class="tech-item"><div class="vant-ico">🔐</div><div><h3>Caução de R$ 1.000</h3><p>Garantia do contrato, recolhida na assinatura. Valor e condições de devolução descritos em contrato.</p></div></div>
+    <div class="tech-item"><div class="vant-ico">⏰</div><div><h3>Atraso: R$ 100/dia</h3><p>Multa diária por atraso da semana de pagamento. Está no contrato, sem surpresa.</p></div></div>
+    <div class="tech-item"><div class="vant-ico">🔒</div><div><h3>Bloqueio no 3º dia</h3><p>A partir do 3º dia de atraso, bloqueio remoto do veículo até a quitação — ativação automática.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TECNOLOGIA ============ -->
+<section class="sec tech" style="padding:56px 0">
+ <div class="container">
+  <div class="sec-head rv" style="margin-bottom:30px">
+   <span class="eyebrow">Operação 100% digital</span>
+   <h2 style="font-size:clamp(22px,2.6vw,30px)">Tecnologia AUGE: seu carro gerido por agentes digitais</h2>
+  </div>
+  <div class="tech-grid">
+   <div class="tech-item rv"><div class="vant-ico">📝</div><div><h3>Contrato com e-signature</h3><p>Assinatura eletrônica com validade jurídica, sem papel e sem fila. Válido em todo o Brasil.</p></div></div>
+   <div class="tech-item rv"><div class="vant-ico">🤖</div><div><h3>Manutenção automática</h3><p>Agentes digitais acompanham km e telemetria e agendam revisões antes de o carro apresentar problema — e a revisão geral da frota é fixa: <b style="color:var(--cy)">todas as segundas-feiras</b>.</p></div></div>
+   <div class="tech-item rv"><div class="vant-ico">💠</div><div><h3>Cobrança transparente</h3><p>Pix semanal com conciliação automática e extrato na sua mão. Zero taxa escondida, zero surpresa.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="sec" id="depoimentos">
+ <div class="container">
+  <div class="sec-head rv">
+   <span class="eyebrow">Quem roda, recomenda</span>
+   <h2>Motoristas que já trocaram de parceiro</h2>
+  </div>
+  <div class="grid-3">
+   <div class="card dep-card rv"><div class="stars">★★★★★</div><p>"Peguei um Onix e minha semana rendia R$ 380. Hoje rende R$ 620. O carro nunca para — manutenção é da AUGE, eu só dirijo."</p><div class="dep-who"><div class="dep-ava">M</div><div><b>Marco O.</b><span>Uber desde 2023 · Onix LT</span></div></div></div>
+   <div class="card dep-card rv"><div class="stars">★★★★★</div><p>"O HB20 é espaçoso e o contrato levou 15 minutos pelo celular. O suporte responde na hora, até de madrugada."</p><div class="dep-who"><div class="dep-ava">F</div><div><b>Fernanda L.</b><span>Uber e 99 · HB20 Sedan 2026</span></div></div></div>
+   <div class="card dep-card rv"><div class="stars">★★★★★</div><p>"Alugo três Voyage para a equipe da empresa. Nota fiscal, manutenção e troca tudo automatizado. Melhor decisão que tomei."</p><div class="dep-who"><div class="dep-ava">R</div><div><b>Ricardo T.</b><span>Empresário · frota corporativa</span></div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" style="padding-top:30px">
+ <div class="container">
+  <div class="sec-head rv" style="text-align:center;margin-left:auto;margin-right:auto">
+   <span class="eyebrow">Dúvidas frequentes</span>
+   <h2>Perguntas que todo motorista faz</h2>
+  </div>
+  <div class="faq-wrap">
+   <details class="rv"><summary>O que preciso para alugar?</summary><p>CNH válida, conta ativa em app de motorista (Uber, 99) ou vínculo com empresa, e comprovante de residência. A análise é digital e a aprovação sai em minutos.</p></details>
+   <details class="rv"><summary>A manutenção está inclusa?</summary><p>Sim. Manutenção preventiva e corretiva em oficinas parceiras está inclusa e é agendada automaticamente pelos nossos sistemas, conforme km e telemetria do veículo.</p></details>
+   <details class="rv"><summary>O seguro está incluso?</summary><p>Sim — todos os veículos possuem seguro de locação com assistência 24h. Franquia e coberturas detalhadas no contrato, sem letras miúdas.</p></details>
+   <details class="rv"><summary>Como funciona a cobrança?</summary><p>Semanal via Pix com cobrança automática e conciliação instantânea. No plano mensal você paga uma vez por mês; empresas recebem nota fiscal e faturamento mensal. O km adicional (R$ 10,00/km acima de 8.500 km/mês) entra na cobrança da semana seguinte.</p></details>
+   <details class="rv"><summary>Multas e pontuação na CNH são por minha conta?</summary><p>Multas de trânsito são do motorista, como em qualquer locação. Nós gerenciamos notificações e processamento automaticamente — você só recebe o aviso com toda a documentação.</p></details>
+   <details class="rv"><summary>Onde é a retirada do veículo?</summary><p>Em São José dos Campos e região. Combinamos a entrega vistoriada no ponto mais prático para você — sem custo extra na primeira locação.</p></details>
+   <details class="rv"><summary>Como funciona o limite de quilometragem?</summary><p>Todos os planos incluem <b>8.500 km por mês</b>. O excedente é cobrado a <b>R$ 10,00 por km</b>, apurado automaticamente pela telemetria do veículo e destacado no extrato da semana seguinte — sem surpresas.</p></details>
+   <details class="rv"><summary>O que acontece se eu atrasar o pagamento?</summary><p>A semana de locação tem vencimento combinado em contrato. Após o vencimento, incide <b>multa de R$ 100,00 por dia</b> de atraso e, a partir do <b>3º dia</b>, o <b>bloqueio remoto do veículo</b> é ativado até a quitação. Tudo descrito no contrato.</p></details>
+   <details class="rv"><summary>Existe caução?</summary><p>Sim. São recolhidos <b>R$ 1.000,00 de caução</b> na assinatura do contrato — valor e condições de devolução descritos em contrato.</p></details>
+   <details class="rv"><summary>Quando são as revisões dos carros?</summary><p>Todas as <b>segundas-feiras</b> a frota passa por revisão geral: checklist de segurança, níveis, pneus e documentos. Carro com pendência não roda até a correção — você recebe o carro sempre pronto.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="sec" style="padding-top:20px">
+ <div class="container">
+  <div class="cta-band rv">
+   <span class="eyebrow">Bora trabalhar?</span>
+   <h2 style="margin-top:10px">Pronto para <span style="color:var(--cy)">render mais</span>?</h2>
+   <p>Chame no WhatsApp agora e saia de carro novo em menos de 48 horas. AUGE Motors — sua parceira no trabalho.</p>
+   <a class="btn btn-neon" data-wa="Olá! Quero começar a alugar com a AUGE Motors hoje! 🚗💨">💬 Falar com a AUGE agora</a>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+ <div class="container">
+  <div class="f-grid">
+   <div>
+    <img src="assets/logo.png" alt="AUGE Motors">
+    <div class="f-slogan">Sua parceira no trabalho</div>
+   </div>
+   <div>
+    <h4>Navegação</h4>
+    <ul><li><a href="#frota">Frota</a></li><li><a href="#vantagens">Vantagens</a></li><li><a href="#planos">Planos</a></li><li><a href="#faq">FAQ</a></li></ul>
+   </div>
+   <div>
+    <h4>Contato</h4>
+    <ul>
+     <li><a data-wa="Olá! Vim pelo site da AUGE Motors. 🚗">WhatsApp (12) 97850-6687</a></li>
+     <li><a href="mailto:contato@augemotors.com.br">contato@augemotors.com.br</a></li>
+     <li>São José dos Campos · SP</li>
+    </ul>
+   </div>
+   <div>
+    <h4>Atendimento</h4>
+    <ul><li>Digital 24h, todos os dias</li><li>Contratos e vistorias com hora marcada</li><li>Uber · 99 · Frotas corporativas</li></ul>
+   </div>
+  </div>
+  <div class="f-bottom">
+   <span>© 2026 AUGE Motors Locação de Veículos. Todos os direitos reservados.</span>
+   <span>Trabalhe mais, com tranquilidade. ◆</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO: troque pelo número real (com DDI 55 e DDD) ===== */
+const WA_NUMBER = '5512978506687';
+document.querySelectorAll('[data-wa]').forEach(function(el){
+ var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(el.getAttribute('data-wa'));
+ el.href = url;
+ if(el.tagName === 'A'){
+  el.target = '_blank'; el.rel = 'noopener';
+  /* fallback: em iframes que bloqueiam popups, navega na própria janela */
+  el.addEventListener('click', function(){
+   var w = null;
+   try{ w = window.open(url, '_blank', 'noopener'); }catch(e){}
+   if(!w){ try{ window.location.href = url; }catch(e){} }
+  });
+ }
+});
+/* ===== MENU MOBILE ===== */
+var burger = document.getElementById('burger');
+var navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', function(){
+ navLinks.classList.toggle('open');
+ burger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ navLinks.classList.remove('open'); }); });
+/* ===== REVEAL ON SCROLL ===== */
+var io = new IntersectionObserver(function(entries){
+ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
